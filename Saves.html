@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Women's Day</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#020111,#0f2027,#203a43,#2c5364);
+font-family:Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+/* mặt trăng */
+
+.moon{
+position:absolute;
+top:30px;
+right:25px;
+width:70px;
+height:70px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 30px white,0 0 60px white;
+}
+
+/* sao */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3}
+to{opacity:1}
+}
+
+/* sao băng */
+
+.shooting-star{
+position:absolute;
+width:120px;
+height:2px;
+background:linear-gradient(white,transparent);
+transform:rotate(-45deg);
+animation:shoot 3s linear infinite;
+}
+
+@keyframes shoot{
+
+0%{
+top:-40px;
+left:-150px;
+opacity:1;
+}
+
+100%{
+top:100vh;
+left:120vw;
+opacity:0;
+}
+
+}
+
+/* thiệp */
+
+.card{
+
+text-align:center;
+background:rgba(255,255,255,0.15);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(255,255,255,0.5);
+transform:scale(0);
+animation:openCard 1.5s forwards;
+z-index:2;
+max-width:420px;
+width:100%;
+
+}
+
+@keyframes openCard{
+
+0%{
+transform:scale(0) rotateY(90deg)
+}
+
+100%{
+transform:scale(1) rotateY(0)
+}
+
+}
+
+h1{
+color:#ff9ac9;
+font-size:22px;
+margin-bottom:10px;
+}
+
+.name{
+font-size:20px;
+margin-top:6px;
+}
+
+p{
+font-size:14px;
+line-height:1.5;
+}
+
+button{
+
+margin-top:18px;
+padding:10px 20px;
+border:none;
+border-radius:12px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+font-size:14px;
+
+}
+
+button:active{
+transform:scale(0.95);
+}
+
+#typingText{
+margin-top:18px;
+font-size:14px;
+line-height:1.6;
+min-height:60px;
+}
+
+/* mobile */
+
+@media (max-width:420px){
+
+h1{
+font-size:20px;
+}
+
+.card{
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<audio id="music" loop>
+<source src="https://instrumentalstv.com/wp-content/uploads/2023/07/Taylor-Swift-Enchanted-Instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<h1>🌸 Happy Women's Day 🌸</h1>
+
+<div class="name">☘️</div>
+
+<p>Chúc em một ngày 8/3 thật vui vẻ</p>
+<p>Xinh đẹp, hạnh phúc và toả sáng ✨</p>
+
+<button onclick="wish()">💌 Lời chúc</button>
+
+<p id="typingText"></p>
+
+</div>
+
+<script>
+
+/* phát nhạc khi chạm */
+
+document.body.addEventListener("click",function(){
+
+let music=document.getElementById("music");
+music.volume=0.7;
+music.play();
+
+},{once:true});
+
+/* sao */
+
+for(let i=0;i<90;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* sao băng */
+
+function shootingStar(){
+
+let star=document.createElement("div");
+
+star.className="shooting-star";
+
+star.style.top=Math.random()*40+"vh";
+
+document.body.appendChild(star);
+
+setTimeout(()=>star.remove(),3000);
+
+}
+
+setInterval(shootingStar,7000);
+
+/* typing */
+
+function wish(){
+
+let text="✨ Chúc Huyền luôn vui vẻ, xinh đẹp và 8386 :)))      *Tự nhiên gửi link chắc sợ mà đây không phải link đào lửa🔥 100%✨";
+
+let i=0;
+
+document.getElementById("typingText").innerHTML="";
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typingText").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,35);
+
+}
+
+}
+
+typing();
+
+}
+
+</script>
+
+</body>
+</html>
